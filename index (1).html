@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemu's code</title>
+<meta name="description" content="Programs by Hemu that you can run in your browser.">
+<style>
+:root{--bg:#f3f5f1;--ink:#17231d;--soft:#53625a;--line:#cbd4cc;--accent:#a62c1f;--screen:#14211b;--text:#dcefe2}
+@media (prefers-color-scheme:dark){:root{--bg:#101713;--ink:#e8efe9;--soft:#a3b2a8;--line:#33423a;--accent:#ff9382;--screen:#070c09}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:56px;padding-bottom:40px}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px}
+h2{font-size:1.6rem;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 16px;max-width:62ch}
+.soft{color:var(--soft)}
+article{border-top:2px solid var(--ink);padding:28px 0 48px}
+#screen{background:var(--screen);color:var(--text);font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:18px;border-radius:6px;min-height:300px;white-space:pre-wrap;overflow-wrap:anywhere}
+#screen input{font:inherit;font-size:16px;color:#fff;background:#24382e;border:1px solid #6d8a7a;border-radius:3px;padding:3px 8px;max-width:100%}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+#screen button{font:600 16px/1.5 system-ui,sans-serif;margin-left:8px;padding:3px 16px;border:0;border-radius:3px;background:#dcefe2;color:#14211b}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+summary{cursor:pointer;font-weight:600}
+pre{overflow-x:auto;border:1px solid var(--line);border-radius:6px;padding:16px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+footer{padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hi, I'm Hemu.</h1>
+  <p>I'm a student in AP Computer Science A. These are programs I've made, and you can run them right here.</p>
+</header>
+<main>
+  <article>
+    <h2>Bad Password Generator</h2>
+    <p class="soft">JavaScript</p>
+    <p>Answer four questions and get seven passwords you should never use. It's a joke with a real point: names, birthdays, pets and addresses are easy to find, so passwords made from them are easy to guess.</p>
+    <div id="screen" role="region" aria-label="Bad Password Generator" aria-live="polite"></div>
+    <div class="buttons">
+      <button id="again">Start over</button>
+    </div>
+    <p class="soft">What you type stays on this page. It isn't saved or sent anywhere.</p>
+    <details><summary>See the code</summary><pre><code>// store info
+let name = await readLineAsync(&quot;Enter your full Name: &quot;);
+while(name.indexOf(&quot; &quot;) == -1){
+   name = await readLineAsync(&quot;Enter your first AND last name: &quot;);
+}
+let bDay = await readLineAsync (&quot;Enter your birthday in MM/DD/YYYY: &quot;);
+let address = await readLineAsync (&quot;Enter your address: &quot;);
+let pet = await readLineAsync (&quot;Enter your pet name: &quot;);
+
+//create Variables
+let lastName = name.substring(name.indexOf(&quot; &quot;)+1);
+let year = bDay.substring(6);
+let firstName= name.substring(0,name.indexOf(&quot; &quot;));
+let addNum = address.substring(0,address.indexOf(&quot; &quot;));
+let FHF = firstName.substring(0,firstName.length/2);
+let SHL = lastName.substring(lastName.length/2);
+let streetName = address.substring(address.indexOf(&quot; &quot;)+1);
+let FHL = lastName.substring(0,lastName.length/2);
+let SHF = firstName.substring(firstName.length/2);
+let initals = firstName.charAt(0) + lastName.charAt(0);
+let age = 2026-(parseInt(year));
+let bDaySlash = bDay.substring(0,2) + bDay.substring(3,5) + bDay.substring(6);
+let bBday=&quot;&quot;
+for(let i=bDaySlash.length-1; i&gt;=0; i--){
+   bBday+= bDaySlash.charAt(i);
+}
+
+//display the bad passwords
+
+console.log(lastName + year);
+console.log(&quot;   Your name and birth year. A hacker&#x27;s first guess.&quot;);
+console.log(firstName + addNum);
+console.log(&quot;   Now they know where you live too.&quot;);
+console.log(FHF + SHL + year);
+console.log(&quot;   Mixing up your name does not hide it.&quot;);
+console.log(pet + streetName + addNum);
+console.log(&quot;   Your pet is all over your social media.&quot;);
+console.log(FHL + SHF);
+console.log(&quot;   Too short. A computer cracks this instantly.&quot;);
+console.log(initals + bBday);
+console.log(&quot;   Backwards birthday. Nobody has ever thought of that.&quot;);
+console.log(firstName + age);
+console.log(&quot;   You have to change it every birthday.&quot;);</code></pre></details>
+  </article>
+</main>
+<footer class="soft">
+  <p>Claude, an AI assistant, made the background of this site (the HTML and design).</p>
+  <p>More projects coming.</p>
+</footer>
+<script>
+// Stand-in for the CodeHS console, so the program runs on a normal web page
+const screenEl = document.getElementById("screen");
+function show(text) {
+  const line = document.createElement("div");
+  line.textContent = text;
+  screenEl.append(line);
+}
+function start(focusFirst) {
+  screenEl.textContent = "";
+  let first = true;
+  function readLineAsync(prompt) {
+    return new Promise(done => {
+      const row = document.createElement("form");
+      const label = document.createElement("label");
+      const enter = document.createElement("button");
+      enter.textContent = "Enter";
+      const box = document.createElement("input");
+      box.autocomplete = "off";
+      label.append(prompt, box);
+      row.append(label, enter);
+      screenEl.append(row);
+      if (!first || focusFirst) box.focus();
+      first = false;
+      row.addEventListener("submit", e => {
+        e.preventDefault();
+        row.remove();
+        show(prompt + box.value);
+        done(box.value);
+      });
+    });
+  }
+  badPasswords(readLineAsync, { log: show }).catch(e => show("Error: " + e.message));
+}
+
+async function badPasswords(readLineAsync, console) {
+// store info
+let name = await readLineAsync("Enter your full Name: ");
+while(name.indexOf(" ") == -1){
+   name = await readLineAsync("Enter your first AND last name: ");
+}
+let bDay = await readLineAsync ("Enter your birthday in MM/DD/YYYY: ");
+let address = await readLineAsync ("Enter your address: ");
+let pet = await readLineAsync ("Enter your pet name: ");
+
+//create Variables
+let lastName = name.substring(name.indexOf(" ")+1);
+let year = bDay.substring(6);
+let firstName= name.substring(0,name.indexOf(" "));
+let addNum = address.substring(0,address.indexOf(" "));
+let FHF = firstName.substring(0,firstName.length/2);
+let SHL = lastName.substring(lastName.length/2);
+let streetName = address.substring(address.indexOf(" ")+1);
+let FHL = lastName.substring(0,lastName.length/2);
+let SHF = firstName.substring(firstName.length/2);
+let initals = firstName.charAt(0) + lastName.charAt(0);
+let age = 2026-(parseInt(year));
+let bDaySlash = bDay.substring(0,2) + bDay.substring(3,5) + bDay.substring(6);
+let bBday=""
+for(let i=bDaySlash.length-1; i>=0; i--){
+   bBday+= bDaySlash.charAt(i);
+}
+
+//display the bad passwords
+
+console.log(lastName + year);
+console.log("   Your name and birth year. A hacker's first guess.");
+console.log(firstName + addNum);
+console.log("   Now they know where you live too.");
+console.log(FHF + SHL + year);
+console.log("   Mixing up your name does not hide it.");
+console.log(pet + streetName + addNum);
+console.log("   Your pet is all over your social media.");
+console.log(FHL + SHF);
+console.log("   Too short. A computer cracks this instantly.");
+console.log(initals + bBday);
+console.log("   Backwards birthday. Nobody has ever thought of that.");
+console.log(firstName + age);
+console.log("   You have to change it every birthday.");
+}
+
+document.getElementById("again").onclick = () => start(true);
+start(false);
+</script>
+</body>
+</html>
